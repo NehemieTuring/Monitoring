@@ -1,0 +1,73 @@
+.stat-card {
+    -fx-background-color: #2c3e50;
+    -fx-text-fill: white;
+}
+.stat-label {
+    -fx-text-fill: #bdc3c7;
+}
+.stat-value {
+    -fx-text-fill: white;
+}
+.card {
+     -fx-background-color: #34495e;
+}
+.section-title {
+    -fx-text-fill: #ecf0f1;
+}
+.chart-plot-background {
+    -fx-background-color: #2c3e50;
+}
+.axis {
+    -fx-tick-label-fill: #bdc3c7;
+}
+.axis-label {
+    -fx-text-fill: #ecf0f1;
+}
+.title-label {
+    -fx-text-fill: white;
+}
+.label {
+    -fx-text-fill: #ecf0f1;
+}
+.table-view {
+    -fx-background-color: #2c3e50;
+}
+.table-view .column-header-background {
+    -fx-background-color: #34495e;
+}
+.table-row-cell:odd {
+    -fx-background-color: #2c3e50;
+}
+.table-row-cell:even {
+    -fx-background-color: #34495e;
+}
+.table-row-cell {
+    -fx-text-fill: white;
+}
+
+/* ComboBox popup in dark mode */
+.combo-box-popup .list-view {
+    -fx-background-color: #2c3e50;
+    -fx-border-color: #455a64;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+.combo-box-popup .list-cell {
+    -fx-background-color: #2c3e50;
+    -fx-text-fill: #ecf0f1;
+    -fx-padding: 8 12;
+}
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #34495e;
+}
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #1a5276;
+    -fx-text-fill: white;
+}
+
+/* DatePicker popup in dark mode */
+.date-picker-popup {
+    -fx-background-color: #2c3e50;
+    -fx-border-color: #455a64;
+}
+

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.monitoring.controller.WelcomeController"
+           styleClass="welcome-root">
+
+    <VBox alignment="CENTER" spacing="40.0" styleClass="welcome-overlay">
+        <VBox alignment="CENTER" spacing="10.0">
+            <Label text="BIENVENUE SUR" styleClass="welcome-subtitle"/>
+            <Label text="NT-MANAGE" styleClass="welcome-title"/>
+        </VBox>
+
+        <Button text="COMMENCER" onAction="#handleCommencer" styleClass="btn-welcome"/>
+    </VBox>
+</StackPane>

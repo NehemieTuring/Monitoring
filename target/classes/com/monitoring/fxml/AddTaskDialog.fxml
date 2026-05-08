@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16.0" style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 12;"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.monitoring.controller.AddTaskDialogController"
+      prefWidth="380">
+
+    <Label text="Nouvelle Tâche" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #37474f;"/>
+
+    <VBox spacing="6">
+        <Label text="Titre" styleClass="label-muted"/>
+        <TextField fx:id="titleField" promptText="Nom de la tâche" styleClass="text-field"/>
+    </VBox>
+
+    <VBox spacing="6">
+        <Label text="Description" styleClass="label-muted"/>
+        <TextArea fx:id="descArea" promptText="Détails..." prefHeight="80" styleClass="text-area" wrapText="true"/>
+    </VBox>
+
+    <HBox spacing="16">
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Importance" styleClass="label-muted"/>
+            <ComboBox fx:id="importanceCombo" maxWidth="Infinity" style="-fx-background-color: #E3F2FD;"/>
+        </VBox>
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Urgence" styleClass="label-muted"/>
+            <ComboBox fx:id="urgencyCombo" maxWidth="Infinity" style="-fx-background-color: #E3F2FD;"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="6">
+        <Label text="Temps estimé (min)" styleClass="label-muted"/>
+        <TextField fx:id="estTimeField" promptText="ex: 60" styleClass="text-field"/>
+    </VBox>
+
+    <VBox spacing="6">
+        <Label text="Échéance" styleClass="label-muted"/>
+        <DatePicker fx:id="dueDatePicker" maxWidth="Infinity" styleClass="date-picker"/>
+    </VBox>
+
+    <Button text="Ajouter la tâche" onAction="#handleAddTask" maxWidth="Infinity" 
+            style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+</VBox>

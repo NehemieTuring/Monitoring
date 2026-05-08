@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" fitToHeight="true" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.monitoring.controller.TodoListController" style="-fx-background-color: transparent;">
+    <HBox spacing="24.0">
+        <padding>
+            <Insets bottom="24.0" left="32.0" right="32.0" top="24.0"/>
+        </padding>
+
+        <!-- Left: Task Table + Subtasks -->
+        <VBox spacing="16.0" HBox.hgrow="ALWAYS">
+            <HBox spacing="12.0" alignment="CENTER_LEFT">
+                <Label text="Mes Tâches" styleClass="title-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Trier Eisenhower" onAction="#sortByEisenhower" styleClass="btn-primary"/>
+            </HBox>
+
+            <VBox styleClass="card" VBox.vgrow="SOMETIMES" minHeight="300" spacing="0">
+                <TableView fx:id="taskTable" VBox.vgrow="ALWAYS">
+                    <placeholder>
+                        <Label text="Aucune tâche pour le moment. Ajoutez-en une !"/>
+                    </placeholder>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="doneCol" prefWidth="50" maxWidth="60" resizable="false" text="Fin"/>
+                        <TableColumn fx:id="titleCol" text="Titre" prefWidth="200"/>
+                        <TableColumn fx:id="statusCol" text="Statut" prefWidth="90"/>
+                        <TableColumn fx:id="importanceCol" text="Imp." prefWidth="55" maxWidth="65"/>
+                        <TableColumn fx:id="urgencyCol" text="Urg." prefWidth="55" maxWidth="65"/>
+                        <TableColumn fx:id="estTimeCol" text="Prévu" prefWidth="65" maxWidth="80"/>
+                        <TableColumn fx:id="timerCol" prefWidth="120" maxWidth="140" resizable="false" text="Chrono"/>
+                        <TableColumn fx:id="deleteCol" prefWidth="50" maxWidth="55" resizable="false" text=""/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- Subtasks -->
+            <VBox spacing="8.0" styleClass="card" VBox.vgrow="SOMETIMES" minHeight="300">
+                <Label text="Sous-tâches" styleClass="section-title"/>
+                <TableView fx:id="subTaskTable" VBox.vgrow="ALWAYS">
+                    <placeholder>
+                        <Label text="Sélectionnez une tâche pour voir ses sous-tâches."/>
+                    </placeholder>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="subDoneCol" prefWidth="50" maxWidth="60" resizable="false" text="Fin"/>
+                        <TableColumn fx:id="subTitleCol" text="Titre" prefWidth="200"/>
+                        <TableColumn fx:id="subStatusCol" text="Statut" prefWidth="90"/>
+                        <TableColumn fx:id="subImportanceCol" text="Imp." prefWidth="55" maxWidth="65"/>
+                        <TableColumn fx:id="subUrgencyCol" text="Urg." prefWidth="55" maxWidth="65"/>
+                        <TableColumn fx:id="subEstTimeCol" text="Prévu" prefWidth="65" maxWidth="80"/>
+                        <TableColumn fx:id="subTimerCol" prefWidth="120" maxWidth="140" resizable="false" text="Chrono"/>
+                        <TableColumn fx:id="subDeleteCol" prefWidth="50" maxWidth="55" resizable="false" text=""/>
+                    </columns>
+                </TableView>
+                <HBox spacing="8.0">
+                    <TextField fx:id="subTaskTitleField" promptText="Nouvelle sous-tâche..." HBox.hgrow="ALWAYS"/>
+                    <Button text="+" onAction="#addSubTask" styleClass="btn-success"
+                            style="-fx-padding: 10 16; -fx-font-size: 16px;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+
+        <!-- Right: New Task Form -->
+        <VBox spacing="16.0" styleClass="card" minWidth="320" maxWidth="350">
+            <Label text="Nouvelle Tâche" styleClass="section-title"/>
+
+            <VBox spacing="4">
+                <Label text="Titre"/>
+                <TextField fx:id="titleField" promptText="Nom de la tâche"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Description"/>
+                <TextArea fx:id="descArea" prefRowCount="3" promptText="Détails..."/>
+            </VBox>
+
+            <HBox spacing="12.0">
+                <VBox HBox.hgrow="ALWAYS" spacing="4">
+                    <Label text="Importance"/>
+                    <ComboBox fx:id="importanceCombo" maxWidth="Infinity"/>
+                </VBox>
+                <VBox HBox.hgrow="ALWAYS" spacing="4">
+                    <Label text="Urgence"/>
+                    <ComboBox fx:id="urgencyCombo" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="4">
+                <Label text="Temps estimé (min)"/>
+                <TextField fx:id="estTimeField" promptText="ex: 60"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Échéance"/>
+                <DatePicker fx:id="dueDatePicker" maxWidth="Infinity"/>
+            </VBox>
+
+            <Button text="Ajouter la tâche" onAction="#addTask" styleClass="btn-success" maxWidth="Infinity" style="-fx-padding: 12;"/>
+        </VBox>
+    </HBox>
+</ScrollPane>

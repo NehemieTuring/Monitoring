@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="24.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.monitoring.controller.DashboardController">
+    <padding>
+        <Insets bottom="24.0" left="32.0" right="32.0" top="24.0"/>
+    </padding>
+
+    <Label text="Dashboard" styleClass="title-label"/>
+
+    <!-- Stat Cards Row -->
+    <HBox spacing="16.0">
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="8">
+            <Label text="Tâches" styleClass="stat-label"/>
+            <Label fx:id="totalTasksLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #1a237e;"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="8">
+            <Label text="Terminées" styleClass="stat-label"/>
+            <Label fx:id="completedTasksLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #4CAF50;"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="8">
+            <Label text="Est. (min)" styleClass="stat-label"/>
+            <Label fx:id="totalTimeEstLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #FF9800;"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="8">
+            <Label text="Réel (min)" styleClass="stat-label"/>
+            <Label fx:id="totalTimeRealLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #2196F3;"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="8">
+            <Label text="Productivité" styleClass="stat-label"/>
+            <Label fx:id="productivityScoreLabel" text="0%" styleClass="stat-value" style="-fx-text-fill: #9C27B0;"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="24.0" VBox.vgrow="ALWAYS">
+        <!-- Eisenhower Matrix Chart -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="12">
+            <Label text="Matrice d'Eisenhower" styleClass="section-title"/>
+            <ScatterChart fx:id="eisenhowerChart" legendVisible="false" VBox.vgrow="ALWAYS"
+                          style="-fx-background-color: transparent;">
+                <xAxis>
+                    <NumberAxis label="Urgence (1-5)" lowerBound="0" upperBound="6" tickUnit="1" autoRanging="false"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Importance (1-5)" lowerBound="0" upperBound="6" tickUnit="1" autoRanging="false"/>
+                </yAxis>
+            </ScatterChart>
+        </VBox>
+    </HBox>
+
+    <!-- Objective Stats Section -->
+    <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="16">
+        <Label text="Récapitulatif des Objectifs" styleClass="section-title"/>
+        <HBox spacing="24.0" alignment="CENTER">
+            <VBox alignment="CENTER" spacing="8" HBox.hgrow="ALWAYS">
+                <Label text="TOTAL" style="-fx-font-size: 14px; -fx-text-fill: #757575; -fx-font-weight: bold;"/>
+                <Label fx:id="totalObjectivesLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1a237e;"/>
+            </VBox>
+            <Separator orientation="VERTICAL"/>
+            <VBox alignment="CENTER" spacing="8" HBox.hgrow="ALWAYS">
+                <Label text="ATTEINTS" style="-fx-font-size: 14px; -fx-text-fill: #757575; -fx-font-weight: bold;"/>
+                <Label fx:id="achievedObjectivesLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+                <Label text="Compte à 100%" style="-fx-font-size: 11px; -fx-text-fill: #bdbdbd;"/>
+            </VBox>
+            <Separator orientation="VERTICAL"/>
+            <VBox alignment="CENTER" spacing="8" HBox.hgrow="ALWAYS">
+                <Label text="NON ATTEINTS" style="-fx-font-size: 14px; -fx-text-fill: #757575; -fx-font-weight: bold;"/>
+                <Label fx:id="pendingObjectivesLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #F44336;"/>
+                <Label text="En cours de réalisation" style="-fx-font-size: 11px; -fx-text-fill: #bdbdbd;"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+</VBox>

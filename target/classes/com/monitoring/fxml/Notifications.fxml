@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.monitoring.controller.NotificationsController" styleClass="content-pane">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="Système de Notifications" styleClass="header-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Trier par :"/>
+        <ComboBox fx:id="comboSort" prefWidth="180" styleClass="combo-box-modern"/>
+        <ToggleButton fx:id="toggleGlobal" text="Notifications Globales" styleClass="toggle-btn-modern"/>
+    </HBox>
+
+    <Separator/>
+
+    <HBox spacing="20">
+        <VBox spacing="10" HBox.hgrow="SOMETIMES" style="-fx-padding: 10;">
+            <Label text="Configuration des fréquences" styleClass="card-title"/>
+            <GridPane hgap="15" vgap="10">
+                <Label text="Mode de calcul :" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="comboMode" prefWidth="150" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Fréquence manuelle (min) :" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Spinner fx:id="spinnerFreq" editable="true" prefWidth="100" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </GridPane>
+            <padding>
+                <Insets bottom="15" left="15" right="15" top="15"/>
+            </padding>
+        </VBox>
+
+        <VBox spacing="10" HBox.hgrow="SOMETIMES" style="-fx-padding: 10;">
+            <Label text="Actions groupées" styleClass="card-title"/>
+            <Button onAction="#handleDeleteAll" text="Supprimer tout" styleClass="btn-danger">
+                <graphic><FontIcon iconLiteral="mdi2t-trash-can-outline" iconSize="18"/></graphic>
+            </Button>
+            <Button onAction="#handleRefresh" text="Actualiser" styleClass="btn-secondary">
+                <graphic><FontIcon iconLiteral="mdi2r-refresh" iconSize="18"/></graphic>
+            </Button>
+            <padding>
+                <Insets bottom="15" left="15" right="15" top="15"/>
+            </padding>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="10" VBox.vgrow="ALWAYS" style="-fx-padding: 10;">
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Historique des notifications" styleClass="card-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblCount" text="0 notification(s)" style="-fx-text-fill: gray;"/>
+        </HBox>
+        <TableView fx:id="tableNotifications" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colDate" text="Date/Heure" prefWidth="150"/>
+                <TableColumn fx:id="colType" text="Type" prefWidth="100"/>
+                <TableColumn fx:id="colMessage" text="Message" prefWidth="400"/>
+                <TableColumn fx:id="colSent" text="État" prefWidth="80"/>
+                <TableColumn fx:id="colAction" text="Actions" prefWidth="100"/>
+            </columns>
+            <placeholder>
+                <Label text="Aucune notification générée."/>
+            </placeholder>
+        </TableView>
+        <padding>
+            <Insets bottom="15" left="15" right="15" top="15"/>
+        </padding>
+    </VBox>
+</VBox>

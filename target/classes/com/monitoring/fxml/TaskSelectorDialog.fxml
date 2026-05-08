@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16.0" style="-fx-background-color: white; -fx-padding: 24; -fx-background-radius: 12;"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.monitoring.controller.TaskSelectorDialogController"
+      prefWidth="450" prefHeight="500">
+
+    <Label text="Sélectionner des tâches" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #37474f;"/>
+    <Label text="Choisissez les tâches de votre liste à lier à cet objectif." styleClass="label-muted"/>
+
+    <ListView fx:id="taskListView" VBox.vgrow="ALWAYS" styleClass="list-view"/>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Annuler" onAction="#handleCancel" styleClass="btn-secondary"/>
+        <Button text="Ajouter les tâches" onAction="#handleConfirm" styleClass="btn-success"/>
+    </HBox>
+
+</VBox>

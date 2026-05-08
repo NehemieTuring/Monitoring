@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16.0" styleClass="card" prefWidth="400" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.monitoring.controller.FixSessionObjectiveDialogController">
+    <padding>
+        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/>
+    </padding>
+
+    <Label text="Fixer un Objectif pour cette Session" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    
+    <VBox spacing="4">
+        <Label text="Titre de l'Objectif"/>
+        <TextField fx:id="titleField" promptText="ex: Terminer le sprint actuel"/>
+    </VBox>
+
+    <HBox spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Date de début"/>
+            <DatePicker fx:id="startDatePicker" maxWidth="Infinity"/>
+        </VBox>
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Date de fin"/>
+            <DatePicker fx:id="endDatePicker" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="8" VBox.vgrow="ALWAYS">
+        <Label text="Sélectionnez les tâches de la session à inclure :" style="-fx-font-weight: bold;"/>
+        <ListView fx:id="sessionTasksListView" prefHeight="200" styleClass="list-view"/>
+        <Label text="(Seules les tâches de la session actuelle sont listées)" style="-fx-font-size: 11px; -fx-text-fill: #757575;"/>
+    </VBox>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Annuler" onAction="#handleCancel" styleClass="btn-secondary"/>
+        <Button text="Créer l'Objectif" onAction="#handleConfirm" styleClass="btn-success"/>
+    </HBox>
+</VBox>

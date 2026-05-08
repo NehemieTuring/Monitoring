@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.monitoring.controller.ScheduleController" style="-fx-background-color: #F5F7FA;">
+    <padding>
+        <Insets bottom="24.0" left="32.0" right="32.0" top="24.0"/>
+    </padding>
+
+    <VBox spacing="4">
+        <Label text="Emploi du temps" styleClass="title-label" style="-fx-font-size: 28px; -fx-text-fill: #1a237e;"/>
+        <Label text="Planifiez vos activités hebdomadaires" style="-fx-text-fill: #757575; -fx-font-size: 14px;"/>
+    </VBox>
+
+    <TableView fx:id="scheduleTable" VBox.vgrow="ALWAYS" editable="true" styleClass="schedule-table">
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+        <columns>
+            <TableColumn fx:id="hourCol" text="Heure" maxWidth="100" minWidth="80" prefWidth="90" editable="false"/>
+            <TableColumn fx:id="mondayCol" text="Lundi" prefWidth="120"/>
+            <TableColumn fx:id="tuesdayCol" text="Mardi" prefWidth="120"/>
+            <TableColumn fx:id="wednesdayCol" text="Mercredi" prefWidth="120"/>
+            <TableColumn fx:id="thursdayCol" text="Jeudi" prefWidth="120"/>
+            <TableColumn fx:id="fridayCol" text="Vendredi" prefWidth="120"/>
+            <TableColumn fx:id="saturdayCol" text="Samedi" prefWidth="120"/>
+            <TableColumn fx:id="sundayCol" text="Dimanche" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+</VBox>
